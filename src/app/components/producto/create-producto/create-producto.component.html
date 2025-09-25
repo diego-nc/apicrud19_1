@@ -1,0 +1,35 @@
+<section class="col-6">
+  <div class="mb-3">
+    <label for="nombre" class="form-label">Nombre</label>
+    <input
+      type="text"
+      class="form-control"
+      (input)="nombre.set(txtNombre.value)"
+      #txtNombre
+    />
+  </div>
+  <div class="mb-3">
+    <label for="precio" class="form-label">Precio</label>
+    <input
+      type="number"
+      class="form-control"
+      [value]="precio()"
+      (input)="precio.set(+txtPrecio.value)"
+      skip="0.00"
+      #txtPrecio
+    />
+  </div>
+  <div class="mb-3">
+    <label for="stock" class="form-label">Stock</label>
+    <input
+      type="number"
+      class="form-control"
+      [value]="stock()"
+      (input)="stock.set(+txtStock.value)"
+      #txtStock
+    />
+  </div>
+
+  <button (click)="createProducto()" class="btn btn-primary">Guardar</button>
+  <a routerLink="/producto" class="btn btn-secondary">Cancelar</a>
+</section>
